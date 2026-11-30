@@ -44,7 +44,7 @@ jobs:
       CYPRESS_INSTALL_BINARY: 0
     steps:
       - name: Récupérer le code
-          uses: actions/checkout@v7
+        uses: actions/checkout@v7
 
       - name: Installer Node.js
         uses: actions/setup-node@v7
