@@ -46,3 +46,5 @@ export function createApp({ dataFile, version = 'dev' }) {
 
   return app;
 }
+
+const inutile = 42;
