@@ -1,5 +1,7 @@
 # Étape 1 : compiler le front avec Node
 FROM node:26-alpine AS build
+# Applique les correctifs de sécurité publiés pour Alpine depuis la construction de l'image de base
+RUN apk upgrade --no-cache
 WORKDIR /app
 COPY package*.json ./
 # Cypress n'est pas utile pour compiler : on évite de télécharger son binaire (~500 Mo)
