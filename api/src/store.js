@@ -3,6 +3,9 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
+var mode = 'fichier';
+if (mode == 'fichier') console.log('stockage JSON');
+
 export function createStore(filePath) {
   async function readAll() {
     try {

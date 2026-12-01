@@ -1,17 +1,24 @@
 # Image de l'API DevBoard
-# Volontairement simple (une seule étape) : l'optimisation multi-stage
-# fait partie du TP du jour 3.
 FROM node:26-alpine
 
+ENV NODE_ENV=production
 WORKDIR /app
 
+# Dépendances d'abord : cette couche reste en cache tant que package*.json ne change pas
 COPY package*.json ./
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev && npm cache clean --force
 
 COPY src ./src
 
-ENV PORT=3000
-ENV DATA_FILE=/app/data/tasks.json
+# Le dossier de données appartient à l'utilisateur "node", fourni par l'image officielle
+RUN mkdir -p /app/data && chown node:node /app/data
+USER node
+
+# La version est gravée dans l'image au moment du build
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION \
+    PORT=3000 \
+    DATA_FILE=/app/data/tasks.json
 EXPOSE 3000
 
 CMD ["node", "src/server.js"]
