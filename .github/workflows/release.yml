@@ -17,7 +17,7 @@ jobs:
     strategy:
       matrix:
         service: [api, front]   # le même job, lancé deux fois en parallèle
-    fail-fast: false
+      fail-fast: false
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v7
