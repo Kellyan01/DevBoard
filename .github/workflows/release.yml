@@ -9,12 +9,14 @@ on:
 # Droits du jeton GITHUB_TOKEN : le strict nécessaire
 permissions:
   contents: read
-  packages: write        # pour publier sur GHCR
 
 jobs:
   image:
     name: Image ${{ matrix.service }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write      # seul ce job publie sur GHCR
     strategy:
       matrix:
         service: [api, front]   # le même job, lancé deux fois en parallèle
