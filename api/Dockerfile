@@ -9,7 +9,7 @@ WORKDIR /app
 # Dépendances d'abord : cette couche reste en cache tant que package*.json ne change pas
 COPY package*.json ./
 # npm ne sert qu'à installer : on le retire ensuite de l'image, avec ses propres dépendances
-RUN npm ci --omit=dev && npm cache clean --force && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 
 COPY src ./src
 

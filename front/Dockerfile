@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package*.json ./
 # Cypress n'est pas utile pour compiler : on évite de télécharger son binaire (~500 Mo)
 ENV CYPRESS_INSTALL_BINARY=0
-RUN npm ci
+RUN npm ci --ignore-scripts
 COPY . .
 RUN npm run build
 
