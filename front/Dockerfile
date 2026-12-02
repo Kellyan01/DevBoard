@@ -13,6 +13,9 @@ RUN npm run build
 FROM nginx:stable-alpine
 # Applique les correctifs de sécurité publiés pour Alpine depuis la construction de l'image de base
 RUN apk upgrade --no-cache
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
+# Valeurs par défaut, adaptées à docker compose ; Render et le staging peuvent les remplacer
+ENV PORT=80 \
+    API_UPSTREAM=http://api:3000
 EXPOSE 80
