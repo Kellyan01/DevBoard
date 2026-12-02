@@ -1,5 +1,6 @@
 # Étape 1 : compiler le front avec Node
 FROM node:26-alpine AS build
+
 WORKDIR /app
 COPY package*.json ./
 # Cypress n'est pas utile pour compiler : on évite de télécharger son binaire (~500 Mo)
@@ -10,6 +11,8 @@ RUN npm run build
 
 # Étape 2 : servir les fichiers statiques avec nginx (image finale légère, sans Node)
 FROM nginx:stable-alpine
+# Applique les correctifs de sécurité publiés pour Alpine depuis la construction de l'image de base
+RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80

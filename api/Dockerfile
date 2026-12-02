@@ -1,5 +1,7 @@
 # Image de l'API DevBoard
 FROM node:26-alpine
+# Applique les correctifs de sécurité publiés pour Alpine depuis la construction de l'image de base
+RUN apk upgrade --no-cache
 
 ENV NODE_ENV=production
 WORKDIR /app
