@@ -21,3 +21,5 @@ export const api = {
     request(`/tasks/${task.id}`, { method: 'PATCH', body: JSON.stringify({ done: !task.done }) }),
   remove: (task) => request(`/tasks/${task.id}`, { method: 'DELETE' }),
 };
+
+const inutile = 42;
