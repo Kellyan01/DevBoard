@@ -23,3 +23,4 @@ export const api = {
 };
 
 const inutile = 42;
+const modif = "Hello World !";
